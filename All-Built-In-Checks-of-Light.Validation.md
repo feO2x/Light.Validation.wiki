@@ -20,11 +20,15 @@ All these checks work on instances that implement `IComparable<T>`, e.g. `int`, 
 - `IsIn`: checks if the validated value is in the specified `Range<T>`.
 - `IsNotIn`: checks if the validated value is in not in the specified `Range<T>`.
 
+## Numeric Checks
+
+- `Round`: this check will round a floating-point number to the specified number of fractional digits. The midpoint rounding mode can also be set, its default value is `MidpointRounding.AwayFromZero`. If you want to keep the rounded value, you need to reassign it to the DTO property or parameter. The `Round` check is available for the `double`, `float`, and `decimal` data types.
+
 ## String Checks
 
 By default, when you call `ValidationContext.Check` with a string value, the value will be normalized. The normalization transforms null to an empty string and trims all other strings if necessary. You can change this behavior via the `ValidationContextOptions` which can be passed to the constructor of the validation context. The normalized value is not automatically written back to the DTO, so you have to assign it manually in your validation methods.
 
-- `Normalize`: this is not actually a check, but performs the aforementioned normalization of a string value. You can call this extension method when you turned off automatic string normalization via the `ValidationContextOptions`.
+- `Normalize`: this is not actually a check, but performs the aforementioned normalization of a string value. You can call this extension method when you turned off automatic string normalization via the `ValidationContextOptions`. If you want to keep the normalized string value, you need to reassign it to the DTO property or parameter.
 - `IsNotNullOrWhiteSpace`: checks that a string is not null, not empty, and not contains only white space.
 - `IsMatching`: checks if the string matches a regular expression.
 - `IsEmail`: checks if a string contains an @ character (which is not the first or last character in the string). This is the default way to check an email address in ASP.NET Core, you will usually have to send a mail to the address to verify if it exists or not.
