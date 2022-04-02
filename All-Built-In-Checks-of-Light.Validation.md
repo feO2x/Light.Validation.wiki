@@ -22,7 +22,7 @@ All these checks work on instances that implement `IComparable<T>`, e.g. `int`, 
 
 ## Numeric Checks
 
-- `Round`: this check will round a floating-point number to the specified number of fractional digits. The midpoint rounding mode can also be set, its default value is `MidpointRounding.AwayFromZero`. If you want to keep the rounded value, you need to reassign it to the DTO property or parameter. The `Round` check is available for the `double`, `float`, and `decimal` data types.
+- `Round`: this is not actually a check, but a transformation. It will round a floating-point number to the specified number of fractional digits. The midpoint rounding mode can also be set, its default value is `MidpointRounding.AwayFromZero`. If the number is shorter than the specified number of fractional digits, then it will not be changed. If you want to keep the rounded value, you need to reassign it to the DTO property or parameter. The `Round` check is available for the `double`, `float`, and `decimal` data types.
 
 ## String Checks
 
